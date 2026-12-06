@@ -58,10 +58,10 @@ func (c *Client) CreateReporter(opts ReporterOptions) (*Reporter, error) {
 // explicit cfg.Endpoint, spans go to the client's Config.Endpoint through the client's
 // connections, headers, TLS, proxy, retries and hooks; cfg.Headers and cfg.TLS, when
 // set, are applied on top. Close shuts the handle down (flushing the batch processor).
-// It returns a CONFIG error once the client is closed.
+// It returns a CANCELLED error (ErrCancelled) once the client is closed and starts nothing.
 func (c *Client) InitTracing(ctx context.Context, cfg TracingConfig) (*TracingHandle, error) {
 	if c.closed.Load() {
-		return nil, ConfigError("initTracing: client is closed")
+		return nil, &Error{Code: ErrorCodeCancelled, Message: "zipkin.initTracing: client is closed"}
 	}
 	resolved, err := TracingConfigFromEnvWith(cfg, nil)
 	if err != nil {

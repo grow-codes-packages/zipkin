@@ -275,7 +275,7 @@ async fn exporter_sends_reports_failures_and_shuts_down() {
         .unwrap_err();
     assert!(err.to_string().contains("zipkin export failed"));
     assert_eq!(calls.load(Ordering::SeqCst), 1);
-    let mut silent = ZipkinSpanExporter::with_reporter(failing.reporter().clone());
+    let silent = ZipkinSpanExporter::with_reporter(failing.reporter().clone());
     assert!(
         silent.export(vec![]).await.is_ok(),
         "empty batch sends nothing"
@@ -608,7 +608,7 @@ async fn client_init_tracing_uses_the_client_and_close_shuts_down() {
             .init_tracing(TracingConfig::new("late"))
             .unwrap_err()
             .code(),
-        ErrorCode::Config
+        ErrorCode::Cancelled
     );
     // the process-environment variant with explicit settings
     let other = sdk::ZipkinClient::new(config_builder(&server).build().unwrap()).unwrap();

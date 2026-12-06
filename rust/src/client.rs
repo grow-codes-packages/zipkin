@@ -215,7 +215,7 @@ impl ZipkinClient {
         options: ZipkinTracingOptions,
     ) -> Result<TracingHandle> {
         if self.is_closed() {
-            return Err(Error::config("initTracing: client is closed"));
+            return Err(Error::cancelled("zipkin.initTracing: client is closed"));
         }
         let protocol = resolve_protocol(
             config.protocol,

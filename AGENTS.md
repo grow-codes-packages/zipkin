@@ -156,7 +156,7 @@ Prefer the `make` targets; they are what CI runs.
   - Ids lower-cased on ingest and query; tag values always strings (booleans `"true"`).
   - Reporter: 512 spans per POST, compression `none` (exporter default `gzip`), ingest retried
     (idempotent), 400/413 permanent `VALIDATION`.
-  - Any call on a closed client → `CANCELLED` ("client is closed"); `initTracing` → `CONFIG`.
+  - Any call on a closed client → `CANCELLED` ("client is closed"), `initTracing` included.
 - **Wire traps**: span times are epoch **µs**, query `endTs`/`lookback` **ms**; error bodies are
   plain text (`text/*`); Zipkin lower-cases service and span names; one bad span (e.g. a boolean
   tag) rejects the whole batch; in-memory storage groups traces by the low 64 id bits (use

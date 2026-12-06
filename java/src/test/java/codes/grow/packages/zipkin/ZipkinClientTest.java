@@ -188,7 +188,8 @@ class ZipkinClientTest {
     assertThat(c.transport().isClosed()).isTrue();
     assertThatThrownBy(c::ping).isInstanceOf(CancelledException.class);
     assertThatThrownBy(() -> c.initTracing(TracingConfig.builder("svc").build()))
-        .isInstanceOf(ConfigException.class);
+        .isInstanceOf(CancelledException.class)
+        .hasMessageContaining("zipkin.initTracing: client is closed");
   }
 
   @Test

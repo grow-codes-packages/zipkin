@@ -7,7 +7,7 @@ import { credentials as grpcCredentials, Metadata } from "@grpc/grpc-js";
 import { OTLPTraceExporter as OtlpGrpcExporter } from "@opentelemetry/exporter-trace-otlp-grpc";
 import { OTLPTraceExporter as OtlpHttpExporter } from "@opentelemetry/exporter-trace-otlp-proto";
 import { CompressionAlgorithm } from "@opentelemetry/otlp-exporter-base";
-import type { SpanExporter } from "@opentelemetry/sdk-trace-base";
+import type { SpanExporter } from "@opentelemetry/sdk-trace";
 import { ConfigError, type EnvMap, parseDuration } from "./core/index.js";
 import { SPANS_PATH, ZipkinConfig, spansEndpoint, type ZipkinConfigOptions } from "./config.js";
 import { ZipkinSpanExporter } from "./exporter.js";

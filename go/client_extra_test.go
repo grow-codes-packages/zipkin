@@ -140,7 +140,7 @@ func TestClientInitTracing(t *testing.T) {
 		if paths[0] != "/gw"+SpansPath || headers[0].Get("X-Gw") != "client" {
 			t.Fatalf("path %v headers %v", paths, headers)
 		}
-		if _, err := c.InitTracing(t.Context(), TracingConfig{ServiceName: "s"}); !errors.Is(err, ErrConfig) || !strings.Contains(err.Error(), "closed") {
+		if _, err := c.InitTracing(t.Context(), TracingConfig{ServiceName: "s"}); !errors.Is(err, ErrCancelled) || !strings.Contains(err.Error(), "zipkin.initTracing: client is closed") {
 			t.Fatalf("after close: %v", err)
 		}
 	})

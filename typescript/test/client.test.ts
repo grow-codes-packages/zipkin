@@ -1,6 +1,7 @@
 import { inspect } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  CancelledError,
   ConfigError,
   PACKAGE_KEY,
   REDACTED,
@@ -270,7 +271,10 @@ describe("ZipkinClient", () => {
     await client.close();
     expect(fake.spans.map((s) => s.name)).toEqual(["pending-span"]);
     await expect(client.ping()).rejects.toMatchObject({ code: "CANCELLED" });
-    expect(() => client.initTracing({ serviceName: "x" })).toThrow(ConfigError);
+    expect(() => client.initTracing({ serviceName: "x" })).toThrow(CancelledError);
+    expect(() => client.initTracing({ serviceName: "x" })).toThrow(
+      "zipkin.initTracing: client is closed",
+    );
   });
 
   it("initTracing: explicit endpoint wins; env protocol is honoured", async () => {

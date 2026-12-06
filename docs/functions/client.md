@@ -76,8 +76,8 @@ client, the reporter and the tracing handles created through it share them. Stoc
         .build());
     ```
 
-Any call on a closed client fails with `CANCELLED` ("client is closed"); `initTracing` on a
-closed client fails with `CONFIG`.
+Any call on a closed client fails with `CANCELLED` ("client is closed"), `initTracing` included
+(it starts nothing).
 
 ## health
 

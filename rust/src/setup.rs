@@ -312,6 +312,9 @@ type ExportFuture<'a> = Pin<Box<dyn std::future::Future<Output = OTelSdkResult> 
 /// The exporter built by [`zipkin_exporter_factory`]: the native Zipkin exporter or the
 /// official OTLP exporter (to an OpenTelemetry Collector).
 #[derive(Debug)]
+// opentelemetry-otlp 0.33's SpanExporter is much larger than the native one; boxing it would
+// change this public enum, and there is only ever one exporter per pipeline.
+#[allow(clippy::large_enum_variant)]
 pub enum ZipkinExporter {
     /// Zipkin v2 JSON to `/api/v2/spans`.
     Native(ZipkinSpanExporter),
@@ -331,14 +334,14 @@ impl SpanExporter for ZipkinExporter {
         fut
     }
 
-    fn shutdown_with_timeout(&mut self, timeout: Duration) -> OTelSdkResult {
+    fn shutdown_with_timeout(&self, timeout: Duration) -> OTelSdkResult {
         match self {
             ZipkinExporter::Native(e) => e.shutdown_with_timeout(timeout),
             ZipkinExporter::Otlp(e) => e.shutdown_with_timeout(timeout),
         }
     }
 
-    fn force_flush(&mut self) -> OTelSdkResult {
+    fn force_flush(&self) -> OTelSdkResult {
         match self {
             ZipkinExporter::Native(e) => e.force_flush(),
             ZipkinExporter::Otlp(e) => e.force_flush(),

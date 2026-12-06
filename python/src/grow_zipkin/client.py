@@ -252,12 +252,13 @@ class ZipkinClient:
         """Starts OpenTelemetry tracing to this Zipkin (see :func:`~grow_zipkin.init_tracing`).
 
         The native exporter uses this client's endpoint, headers, TLS, proxy, retries, hooks and
-        logger; an explicit tracing ``endpoint`` wins. The handle is shut down by :meth:`close`.
+        logger; an explicit tracing ``endpoint`` wins. The handle is shut down by :meth:`close`;
+        on a closed client it raises :class:`CancelledError` and starts nothing.
         ``options`` are the keywords of :func:`~grow_zipkin.init_tracing`.
         """
         with self._lock:
             if self._closed:
-                raise ConfigError("init_tracing: client is closed")
+                raise CancelledError("zipkin.init_tracing: client is closed")
         handle = init_tracing(config, **_tracing_kwargs(self.config, config, dict(options)))
         with self._lock:
             self._handles.append(handle)
@@ -391,7 +392,7 @@ class AsyncZipkinClient:
         """See :meth:`ZipkinClient.init_tracing` (OpenTelemetry export runs on its own worker
         thread; the handle is shut down by :meth:`aclose`)."""
         if self._closed:
-            raise ConfigError("init_tracing: client is closed")
+            raise CancelledError("zipkin.init_tracing: client is closed")
         handle = init_tracing(config, **_tracing_kwargs(self.config, config, dict(options)))
         self._handles.append(handle)
         return handle
