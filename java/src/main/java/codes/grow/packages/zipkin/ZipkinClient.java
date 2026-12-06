@@ -325,11 +325,12 @@ public final class ZipkinClient implements AutoCloseable {
    * @param config tracing config
    * @param options options
    * @return the running setup
-   * @throws ConfigException when the client is closed or a setting is invalid
+   * @throws CancelledException when the client is closed (nothing is started)
+   * @throws ConfigException when a setting is invalid
    */
   public ZipkinTracingHandle initTracing(TracingConfig config, ZipkinTracing.Options options) {
     if (closed.get()) {
-      throw new ConfigException("initTracing: client is closed");
+      throw new CancelledException("zipkin.initTracing: client is closed");
     }
     ZipkinTracingHandle handle =
         ZipkinTracing.initTracing(config, options.defaultClientConfig(this.config));

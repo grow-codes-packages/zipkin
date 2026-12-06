@@ -2,7 +2,7 @@
 // client, the span reporter and the tracing preset.
 
 import {
-  ConfigError,
+  CancelledError,
   type HealthStatus,
   type HttpTransport,
   UnsupportedError,
@@ -158,11 +158,10 @@ export class ZipkinClient {
    * Starts OpenTelemetry tracing to this Zipkin (see the package-level `initTracing`). The
    * native exporter uses this client's endpoint, headers, TLS, proxy, retries, hooks and logger;
    * an explicit `config.endpoint` wins. The handle is shut down by {@link close}. On a closed
-   * client it throws `ConfigError` (`CONFIG`): starting tracing is a local setup step, not a
-   * request, so it does not fail with `CANCELLED` like the calls.
+   * client it throws `CancelledError` (`CANCELLED`, SPEC 2.4) and starts nothing.
    */
   initTracing(config: TracingConfig, options: ZipkinInitTracingOptions = {}): ZipkinTracingHandle {
-    if (this.#closed) throw new ConfigError("initTracing: client is closed");
+    if (this.#closed) throw new CancelledError("zipkin.initTracing: client is closed");
     const env = options.env;
     const protocol =
       config.protocol ??

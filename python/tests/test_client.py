@@ -140,7 +140,7 @@ def test_core_close_idempotent(server: MockServer) -> None:
     assert stopped == [1]
     c.resources.register(Res())  # registering after close stops immediately
     assert stopped == [1, 1]
-    with pytest.raises(sdk.ConfigError):
+    with pytest.raises(sdk.CancelledError, match=r"^zipkin\.init_tracing: client is closed"):
         c.init_tracing(service_name="late")
 
 
@@ -233,7 +233,7 @@ async def test_async_client(server: MockServer, monkeypatch: pytest.MonkeyPatch)
     await c.close()
     with pytest.raises(sdk.CancelledError):
         await c.health()
-    with pytest.raises(sdk.ConfigError):
+    with pytest.raises(sdk.CancelledError, match=r"^zipkin\.init_tracing: client is closed"):
         c.init_tracing(service_name="late")
     env = {sdk.ENV_PREFIX + "URL": server.url}
     c2 = sdk.AsyncZipkinClient.from_env(env)

@@ -608,7 +608,7 @@ async fn client_init_tracing_uses_the_client_and_close_shuts_down() {
             .init_tracing(TracingConfig::new("late"))
             .unwrap_err()
             .code(),
-        ErrorCode::Config
+        ErrorCode::Cancelled
     );
     // the process-environment variant with explicit settings
     let other = sdk::ZipkinClient::new(config_builder(&server).build().unwrap()).unwrap();

@@ -68,7 +68,7 @@ model). Deliberate differences:
 
 | Topic | Difference |
 | - | - |
-| Closed client | every call on a closed client fails with `CANCELLED` ("client is closed"); `initTracing` on a closed client fails with `CONFIG` — the same in all five languages |
+| Closed client | every call on a closed client fails with `CANCELLED` ("client is closed"), `initTracing` included (it starts nothing) — the same in all five languages |
 | `TracingConfig` defaults (Rust, Java) | the shared `TracingConfig` cannot tell "unset" from "default". In Rust a field still at its `TracingConfig::new` value counts as unset (environment, then the Zipkin default); in Java the generic default protocol (`http/protobuf`), the default propagators and `gzip` compression count as unset. So `protocol` falls back to `GROW_ZIPKIN_PROTOCOL` or `native`. To force OTLP over HTTP in code use `ZipkinTracingOptions::protocol(Protocol::HttpProtobuf)` (Rust) or `ZipkinTracing.Options.builder().protocol(Protocol.HTTP_PROTOBUF)` (Java). TypeScript, Go and Python have real "unset" values |
 | Normalized spans | TypeScript and Python return `ZipkinTraceSpan` (the SPEC span plus `remoteEndpoint`, `shared`, `debug`). The SPEC `Span` in Go, Rust and Java has no room for them (Java records), so these fields stay on the native `ZipkinSpan` (`getTraceSpans`) |
 | `getDependencies` | TypeScript, Python and Rust return `ZipkinDependencyLink` (with `errorCount`) from one method that takes both window styles. Go has `GetDependencies` (category `DependencyLink`) and `GetDependenciesAt(endTs, lookback)` (`ZipkinDependencyLink`); Java has `getDependencies(start, end)` (category) and `getDependencies(endTs, lookback)` (Zipkin) |
