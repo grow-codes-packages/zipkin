@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/grow-codes-packages/zipkin/compare/rust-v0.2.0...rust-v0.3.0) (2026-12-06)
+
+
+### Features
+
+* sync sdk-kit 0.5.0; closed client init_tracing raises CANCELLED (GRO-1389) ([#22](https://github.com/grow-codes-packages/zipkin/issues/22)) ([cacb5cd](https://github.com/grow-codes-packages/zipkin/commit/cacb5cdd0fb91482e7d02146e19c48010c735c33))
+
+
+### Dependencies
+
+* **rust:** Bump url from 2.5.8 to 2.5.9 in /rust in the rust group across 1 directory ([#25](https://github.com/grow-codes-packages/zipkin/issues/25)) ([95ce94d](https://github.com/grow-codes-packages/zipkin/commit/95ce94d616bab2a5336f00855ee543b5c36bd6a6))
+
 ## [0.2.0](https://github.com/grow-codes-packages/zipkin/compare/rust-v0.1.1...rust-v0.2.0) (2026-11-20)
 
 

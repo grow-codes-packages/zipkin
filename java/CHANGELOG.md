@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/grow-codes-packages/zipkin/compare/java-v0.2.0...java-v0.3.0) (2026-12-06)
+
+
+### Features
+
+* sync sdk-kit 0.5.0; closed client init_tracing raises CANCELLED (GRO-1389) ([#22](https://github.com/grow-codes-packages/zipkin/issues/22)) ([cacb5cd](https://github.com/grow-codes-packages/zipkin/commit/cacb5cdd0fb91482e7d02146e19c48010c735c33))
+
+
+### Dependencies
+
+* **java:** Bump org.apache.maven:apache-maven from 3.10.1 to 3.10.2 in /java in the java group across 1 directory ([#26](https://github.com/grow-codes-packages/zipkin/issues/26)) ([519dc0f](https://github.com/grow-codes-packages/zipkin/commit/519dc0f62011e39dac126fe0aa00d2f7a0bea564))
+
 ## [0.2.0](https://github.com/grow-codes-packages/zipkin/compare/java-v0.1.2...java-v0.2.0) (2026-11-20)
 
 
