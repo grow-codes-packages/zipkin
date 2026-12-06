@@ -352,7 +352,7 @@ impl SpanExporter for ZipkinSpanExporter {
         }
     }
 
-    fn shutdown_with_timeout(&mut self, _timeout: Duration) -> OTelSdkResult {
+    fn shutdown_with_timeout(&self, _timeout: Duration) -> OTelSdkResult {
         if !self.shutdown.swap(true, Ordering::SeqCst) {
             self.reporter.close_now();
         }

@@ -275,7 +275,7 @@ async fn exporter_sends_reports_failures_and_shuts_down() {
         .unwrap_err();
     assert!(err.to_string().contains("zipkin export failed"));
     assert_eq!(calls.load(Ordering::SeqCst), 1);
-    let mut silent = ZipkinSpanExporter::with_reporter(failing.reporter().clone());
+    let silent = ZipkinSpanExporter::with_reporter(failing.reporter().clone());
     assert!(
         silent.export(vec![]).await.is_ok(),
         "empty batch sends nothing"

@@ -2,11 +2,11 @@ import { SpanKind, SpanStatusCode, context, trace } from "@opentelemetry/api";
 import { ExportResultCode, type ExportResult } from "@opentelemetry/core";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import {
-  BasicTracerProvider,
+  TracerProvider,
   InMemorySpanExporter,
   SimpleSpanProcessor,
   type ReadableSpan,
-} from "@opentelemetry/sdk-trace-base";
+} from "@opentelemetry/sdk-trace";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   UNKNOWN_SERVICE,
@@ -29,9 +29,9 @@ function recorder(
   limits: { attributeCountLimit?: number; eventCountLimit?: number } = {},
 ) {
   const memory = new InMemorySpanExporter();
-  const provider = new BasicTracerProvider({
+  const provider = new TracerProvider({
     resource: resourceFromAttributes(resource),
-    spanProcessors: [new SimpleSpanProcessor(memory)],
+    spanProcessors: [new SimpleSpanProcessor({ exporter: memory })],
     spanLimits: limits,
   });
   const tracer = provider.getTracer("grow-scope", "1.2.3");

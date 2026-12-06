@@ -5,12 +5,12 @@ import {
   SpanKind,
   SpanStatusCode,
   isValidSpanId,
-  type AttributeValue,
+  type AnyValue,
   type Attributes,
   type HrTime,
 } from "@opentelemetry/api";
 import { ExportResultCode, type ExportResult } from "@opentelemetry/core";
-import type { ReadableSpan, SpanExporter } from "@opentelemetry/sdk-trace-base";
+import type { ReadableSpan, SpanExporter } from "@opentelemetry/sdk-trace";
 import { ZipkinConfig, type ZipkinConfigOptions } from "./config.js";
 import { tagValue, type ZipkinKind, type ZipkinSpan } from "./model.js";
 import { ZipkinReporter, type ZipkinInternals } from "./reporter.js";
@@ -35,7 +35,7 @@ const KINDS: Partial<Record<SpanKind, ZipkinKind>> = {
 };
 
 /** Converts an OpenTelemetry attribute value to a Zipkin tag (arrays become JSON). */
-export function attributeToTag(value: AttributeValue): string {
+export function attributeToTag(value: AnyValue): string {
   return tagValue(value);
 }
 
