@@ -113,7 +113,6 @@
     "@vitest/coverage-v8": "^5.1.1",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
-    "license-checker-rseidelsohn": "^5.0.1",
     "prettier": "^3.10.1",
     "tsup": "^9.0.0",
     "typedoc": "^0.28.20",
